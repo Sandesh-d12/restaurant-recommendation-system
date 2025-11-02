@@ -1,0 +1,260 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthResponse {
+  token: String!
+  user: User!
+}
+
+type Booking {
+  createdAt: DateTime!
+  date: DateTime!
+  id: String!
+  isPaid: Boolean!
+  numberOfGuests: Float!
+  restaurant: Restaurant!
+  restaurantId: String!
+  specialRequests: String
+  status: BookingStatus!
+  time: String!
+  totalAmount: Float!
+  updatedAt: DateTime!
+  user: User!
+  userId: String!
+}
+
+type BookingStats {
+  cancelled: Int!
+  completed: Int!
+  confirmed: Int!
+  pending: Int!
+  total: Int!
+  totalRevenue: Float!
+}
+
+enum BookingStatus {
+  CANCELLED
+  COMPLETED
+  CONFIRMED
+  PENDING
+}
+
+input CreateBookingInput {
+  date: String!
+  numberOfGuests: Float!
+  restaurantId: String!
+  specialRequests: String
+  time: String!
+  totalAmount: Float!
+}
+
+input CreateRestaurantInput {
+  address: String!
+  cuisine: String!
+  description: String!
+  isActive: Boolean! = true
+  latitude: Float!
+  longitude: Float!
+  name: String!
+  openingHours: String!
+  phoneNumber: String!
+  priceRange: String!
+  rating: Float!
+}
+
+type DashboardData {
+  recentActivities: [RecentActivity!]!
+  stats: DashboardStats!
+}
+
+type DashboardStats {
+  activeBookings: Int!
+  cancelledBookings: Int!
+  completedBookings: Int!
+  pendingBookings: Int!
+  totalBookings: Int!
+  totalRestaurants: Int!
+  totalRevenue: Float!
+  totalUsers: Int!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  cancelBooking(id: String!): Booking!
+  createBooking(createBookingInput: CreateBookingInput!): Booking!
+  createRestaurant(createRestaurantInput: CreateRestaurantInput!): Restaurant!
+  deleteUser(id: String!): Boolean!
+  login(loginInput: LoginInput!): AuthResponse!
+  markBookingAsPaid(id: String!): Booking!
+  register(registerInput: RegisterInput!): AuthResponse!
+  removeBooking(id: String!): Boolean!
+  removeRestaurant(id: String!): Boolean!
+  updateBooking(id: String!, updateBookingInput: UpdateBookingInput!): Booking!
+  updateBookingStatus(id: String!, status: String!): Booking!
+  updateMyProfile(firstName: String, lastName: String, phoneNumber: String): User!
+  updateRestaurant(id: String!, updateRestaurantInput: UpdateRestaurantInput!): Restaurant!
+  updateRestaurantStatus(updateStatusInput: UpdateRestaurantStatusInput!): Restaurant!
+  updateUser(firstName: String, id: String!, lastName: String, phoneNumber: String, role: String): User!
+}
+
+type Query {
+  adminBookingStats: BookingStats!
+  adminDashboard: DashboardData!
+  allBookings: [Booking!]!
+  allRestaurantsForAdmin: [Restaurant!]!
+  booking(id: String!): Booking!
+  bookings: [Booking!]!
+  dashboard: DashboardData!
+  debugRestaurants: String!
+  me: User!
+  myBookings: [Booking!]!
+  myRestaurantBookings(restaurantId: String): [Booking!]!
+  myRestaurants: [Restaurant!]!
+  nearbyRestaurants(latitude: Float!, limit: Int! = 20, longitude: Float!, radiusKm: Float! = 10): [Restaurant!]!
+  pendingRestaurants: [Restaurant!]!
+  restaurant(id: String!): Restaurant!
+  restaurantBookings(restaurantId: String!): [Booking!]!
+  restaurantOwnerBookingStats(restaurantId: String): BookingStats!
+  restaurantOwnerDashboard: RestaurantOwnerDashboardData!
+  restaurants: [Restaurant!]!
+  searchRestaurants(latitude: Float, longitude: Float, query: String!, radiusKm: Float! = 10): [Restaurant!]!
+  user(id: String!): User!
+  userDashboard: UserDashboardData!
+  users: [User!]!
+}
+
+type RecentActivity {
+  description: String!
+  entityId: String
+  id: String!
+  timestamp: DateTime!
+  title: String!
+  type: String!
+}
+
+input RegisterInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  phoneNumber: String
+  role: UserRole
+}
+
+type Restaurant {
+  address: String!
+  bookings: [Booking!]
+  createdAt: DateTime!
+  cuisine: String!
+  description: String!
+  distance: Float
+  id: String!
+  isActive: Boolean!
+  latitude: Float!
+  longitude: Float!
+  name: String!
+  openingHours: String!
+  owner: User
+  ownerId: String
+  phoneNumber: String!
+  priceRange: String!
+  rating: Float!
+  reviewCount: Float!
+  status: RestaurantStatus!
+  updatedAt: DateTime!
+}
+
+type RestaurantOwnerDashboardData {
+  recentActivities: [RecentActivity!]!
+  stats: RestaurantOwnerStats!
+}
+
+type RestaurantOwnerStats {
+  activeBookings: Int!
+  approvedRestaurants: Int!
+  averageRating: Float!
+  cancelledBookings: Int!
+  completedBookings: Int!
+  pendingBookings: Int!
+  pendingRestaurants: Int!
+  totalBookings: Int!
+  totalRestaurants: Int!
+  totalRevenue: Float!
+  totalReviews: Int!
+}
+
+enum RestaurantStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+input UpdateBookingInput {
+  date: String
+  numberOfGuests: Float
+  specialRequests: String
+  time: String
+  totalAmount: Float
+}
+
+input UpdateRestaurantInput {
+  address: String
+  cuisine: String
+  description: String
+  isActive: Boolean
+  latitude: Float
+  longitude: Float
+  name: String
+  openingHours: String
+  phoneNumber: String
+  priceRange: String
+  rating: Float
+}
+
+input UpdateRestaurantStatusInput {
+  restaurantId: String!
+  status: String!
+}
+
+type User {
+  bookings: [Booking!]
+  createdAt: DateTime!
+  email: String!
+  firstName: String!
+  id: String!
+  lastName: String!
+  phoneNumber: String!
+  restaurants: [Restaurant!]
+  role: UserRole!
+  updatedAt: DateTime!
+}
+
+type UserDashboardData {
+  recentActivities: [RecentActivity!]!
+  stats: UserStats!
+}
+
+enum UserRole {
+  ADMIN
+  RESTAURANT_OWNER
+  USER
+}
+
+type UserStats {
+  activeBookings: Int!
+  cancelledBookings: Int!
+  completedBookings: Int!
+  favoriteRestaurants: Int!
+  totalBookings: Int!
+  totalSpent: Float!
+}
